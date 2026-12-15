@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vouch: AI personal shopper · Manasvi Mittal</title>
+<meta name="claude:search" content="A personal portfolio website for an analyst and AI builder, with featured project case studies, an experience timeline, a filterable grid of analytics projects, skills and contact details. Clean editorial layout in white, black and emerald with large numbers on each card. Also called a resume site or personal website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shortlisted for the Build round of The Ken&#39;s Case-Build Competition (sponsored by Pine Labs), I designed and built Vouch on Pine Labs&#39; AgenticOrg platform. It scored 91.3% in shadow mode over 21 samples and was promoted to Active.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vouch: AI personal shopper · Manasvi Mittal">
+<meta property="og:description" content="Shortlisted for the Build round of The Ken&#39;s Case-Build Competition (sponsored by Pine Labs), I designed and built Vouch on Pine Labs&#39; AgenticOrg platform. It scored 91.3% in shadow mode over 21 samples and was promoted to Active.">
+<meta property="og:image" content="../og.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vouch: AI personal shopper · Manasvi Mittal">
+<meta name="twitter:description" content="Shortlisted for the Build round of The Ken&#39;s Case-Build Competition (sponsored by Pine Labs), I designed and built Vouch on Pine Labs&#39; AgenticOrg platform. It scored 91.3% in shadow mode over 21 samples and was promoted to Active.">
+<meta name="twitter:image" content="../og.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04140d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../index.html">Manasvi Mittal</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#more">More</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+</div></header>
+<main id="main">
+
+<article class="case">
+<header class="chead"><div class="wrap">
+  <p class="eyebrow"><a href="../index.html#work">← All work</a> · Agent design · The Ken × Pine Labs</p>
+  <h1>Vouch: AI personal shopper</h1>
+  <div class="hl"><span class="num">91.3%</span><span>shadow-mode accuracy over 21 samples, promoted to Active</span></div>
+  <div class="row"><a class="btn small" href="https://drive.google.com/file/d/1jH03HdFtmD1Pd3EIe5yeVlhhMRBHriB9/view?usp=sharing" target="_blank" rel="noopener">Demo video (with voiceover)</a><a class="btn small" href="https://vouch-mock-drab.vercel.app" target="_blank" rel="noopener">Delhivery mock MCP server (live)</a><a class="btn small" href="https://github.com/manasvimittal27/vouch-mock" target="_blank" rel="noopener">Source code</a></div>
+</div></header>
+<nav class="toc wrap scroll" aria-label="On this page"><a href="#tldr">TL;DR</a><a href="#problem">Problem</a><a href="#role">Role and team</a><a href="#approach">Approach</a><a href="#decisions">Key decisions</a><a href="#results">Results</a><a href="#failed">What failed, what’s next</a><a href="#stack">Stack</a><a href="#links">Links</a></nav>
+<div class="wrap narrow body">
+  <section id="tldr" class="tldr"><h2>TL;DR</h2><p>Shortlisted for the Build round of The Ken&#39;s Case-Build Competition (sponsored by Pine Labs), I designed and built Vouch on Pine Labs&#39; AgenticOrg platform. It scored 91.3% in shadow mode over 21 samples and was promoted to Active.</p></section>
+  <section id="problem"><h2>Problem and who it hurts</h2><p>Occasion-wear shoppers need the right outfit, in the right size, within budget and before a fixed date. Vouch&#39;s goal is a purchase that is kept, not just completed, and it must never spend money without the shopper&#39;s explicit yes.</p></section>
+  <section id="role"><h2>My role and team</h2><p>Solo build for Round 3 (Build round) of The Ken × Pine Labs Case-Build Competition.</p></section>
+  <section id="approach"><h2>Approach and architecture</h2>
+    <ol class="flow" aria-label="Pipeline, in order"><li><strong>Understand</strong><span>From a voice or text request, extract the occasion, budget and needed-by date.</span></li><li><strong>Clarify once</strong><span>Ask at most one clarifying question.</span></li><li><strong>Hard filters</strong><span>Stock, budget, delivery buffer and the shopper&#39;s dealbreakers.</span></li><li><strong>Size and score</strong><span>Predict her size and score each option out of 100.</span></li><li><strong>Recommend</strong><span>One pick plus two alternatives, with a reason grounded in her own data.</span></li><li><strong>Explicit yes</strong><span>No spend without a yes to the exact item, size, price and date.</span></li></ol>
+    
+  </section>
+  <section id="decisions"><h2>Key decisions and why</h2><ul class="bul"><li>Behaviour is written as a rule-ID system prompt (U/F/Z/S/P/C/E rules), so every decision traces back to a rule.</li><li>Built a Delhivery MCP mock server that mirrors Delhivery&#39;s endpoint and field names and deliberately returns timeouts, malformed JSON and server errors, so the agent was tested on failures, not just the happy path.</li><li>At most one clarifying question, to keep the conversation short.</li></ul></section>
+  <section id="results"><h2>Evaluation and results</h2>
+    <table class="kv stack"><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><td>Evaluation suite</td><td>20 cases, prompt iterated across versions</td></tr><tr><td>Shadow-mode accuracy</td><td>91.3% over 21 samples → promoted to Active</td></tr>
+    </tbody></table>
+  </section>
+  <section id="failed"><h2>What failed and what I’d do next</h2><p>Custom MCP tools were discovered but couldn&#39;t be authorised on the agent. I diagnosed it from server logs and escalated to Pine Labs with evidence.</p></section>
+  <section id="stack"><h2>Stack</h2><ul class="tags"><li>Pine Labs AgenticOrg</li><li>MCP</li><li>Vercel</li><li>Prompt engineering</li></ul></section>
+  <section id="links"><h2>Links</h2><ul class="links"><li><a class="" href="https://vouch-mock-drab.vercel.app" target="_blank" rel="noopener">Delhivery mock MCP server (live)</a></li><li><a class="" href="https://drive.google.com/file/d/1jH03HdFtmD1Pd3EIe5yeVlhhMRBHriB9/view?usp=sharing" target="_blank" rel="noopener">Demo video (with voiceover)</a></li><li><a class="" href="https://github.com/manasvimittal27/vouch-mock" target="_blank" rel="noopener">Source code</a></li><li><a class="" href="https://agenticorg.hackathon.pinelabs.com" target="_blank" rel="noopener">Platform: AgenticOrg by Pine Labs</a></li></ul></section>
+  <p class="nextp">Next case study: <a href="agentready.html">AgentReady: AI-agent readiness checker →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Manasvi Mittal · <a class="" href="https://github.com/manasvimittal27" target="_blank" rel="noopener">GitHub</a> · <a class="" href="https://www.linkedin.com/in/manasvi-mittal-2410a820a/" target="_blank" rel="noopener">LinkedIn</a> · <a class="" href="../mailto:manasvimittal27@gmail.com">Email</a></p>
+<p class="small">Every number on this site comes from a linked repo, demo or report. Simulated, fictional and synthetic data are labelled where used.</p>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

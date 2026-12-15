@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instamart Trust Radar · Manasvi Mittal</title>
+<meta name="claude:search" content="A personal portfolio website for an analyst and AI builder, with featured project case studies, an experience timeline, a filterable grid of analytics projects, skills and contact details. Clean editorial layout in white, black and emerald with large numbers on each card. Also called a resume site or personal website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I classified a 30,000-review stratified sample with an LLM I benchmarked against 200 hand labels (82% → 91% accuracy). Support failures, not delivery or fees, are most associated with churn intent, and each 1% of retained users is worth ₹264–369 Cr a year.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instamart Trust Radar · Manasvi Mittal">
+<meta property="og:description" content="I classified a 30,000-review stratified sample with an LLM I benchmarked against 200 hand labels (82% → 91% accuracy). Support failures, not delivery or fees, are most associated with churn intent, and each 1% of retained users is worth ₹264–369 Cr a year.">
+<meta property="og:image" content="../og.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instamart Trust Radar · Manasvi Mittal">
+<meta name="twitter:description" content="I classified a 30,000-review stratified sample with an LLM I benchmarked against 200 hand labels (82% → 91% accuracy). Support failures, not delivery or fees, are most associated with churn intent, and each 1% of retained users is worth ₹264–369 Cr a year.">
+<meta name="twitter:image" content="../og.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04140d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../index.html">Manasvi Mittal</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#more">More</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+</div></header>
+<main id="main">
+
+<article class="case">
+<header class="chead"><div class="wrap">
+  <p class="eyebrow"><a href="../index.html#work">← All work</a> · LLM-assisted analytics · Quick commerce</p>
+  <h1>Instamart Trust Radar</h1>
+  <div class="hl"><span class="num">2.4×</span><span>odds of churn intent when support fails (association)</span></div>
+  <div class="row"><a class="btn small" href="https://github.com/manasvimittal27/instamart-trust-radar" target="_blank" rel="noopener">Code and full write-up</a></div>
+</div></header>
+<nav class="toc wrap scroll" aria-label="On this page"><a href="#tldr">TL;DR</a><a href="#problem">Problem</a><a href="#role">Role and team</a><a href="#approach">Approach</a><a href="#decisions">Key decisions</a><a href="#results">Results</a><a href="#failed">What failed, what’s next</a><a href="#stack">Stack</a><a href="#links">Links</a></nav>
+<div class="wrap narrow body">
+  <section id="tldr" class="tldr"><h2>TL;DR</h2><p>I classified a 30,000-review stratified sample with an LLM I benchmarked against 200 hand labels (82% → 91% accuracy). Support failures, not delivery or fees, are most associated with churn intent, and each 1% of retained users is worth ₹264–369 Cr a year.</p></section>
+  <section id="problem"><h2>Problem and who it hurts</h2><p>Why do quick-commerce customers threaten to leave, and where does Swiggy Instamart stand against Blinkit and Zepto? Retention is expensive to lose: each 1% of retained users is sized at ₹264–369 Cr a year.</p></section>
+  <section id="role"><h2>My role and team</h2><p>Solo project, end to end.</p></section>
+  <section id="approach"><h2>Approach and architecture</h2>
+    <ol class="flow" aria-label="Pipeline, in order"><li><strong>Scrape</strong><span>367,000 Google Play reviews of Instamart, Blinkit, Zepto and Swiggy into PostgreSQL.</span></li><li><strong>Sample</strong><span>Stratified sample of 30,000 (300 per app per week).</span></li><li><strong>Classify</strong><span>12-theme complaint taxonomy, LLM with structured outputs via the OpenAI Batch API.</span></li><li><strong>Benchmark</strong><span>200 hand-labelled reviews, four prompt versions.</span></li><li><strong>Model</strong><span>Theme gaps with 95% CIs, logistic regression, difference-in-differences.</span></li><li><strong>Decide</strong><span>One-page memo with three A/B-testable recommendations.</span></li></ol>
+    
+  </section>
+  <section id="decisions"><h2>Key decisions and why</h2><ul class="bul"><li>Didn&#39;t trust the model blindly: benchmarked it against 200 hand-labelled reviews before using any output.</li><li>Stratified sampling (300 per app per week) so each app and week is represented equally.</li><li>Difference-in-differences with Zepto as a control to test whether July&#39;s FSSAI food-safety notices changed quality complaints.</li><li>Logistic regression results are reported as associations with churn intent, not as causes.</li></ul></section>
+  <section id="results"><h2>Evaluation and results</h2>
+    <table class="kv stack"><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><td>LLM classifier accuracy</td><td>82% → 91% over four prompt versions (Cohen&#39;s κ 0.88)</td></tr><tr><td>Instamart vs Blinkit on support</td><td>+3.0 points worse (95% CI +2.1 to +3.9)</td></tr><tr><td>Support failures</td><td>2.4× the odds of churn intent, more than late delivery or fees (association)</td></tr><tr><td>Unhappy users threatening to leave</td><td>Instamart 14.5% vs Blinkit 7.3%</td></tr><tr><td>FSSAI notices (DiD vs Zepto)</td><td>No measurable effect on quality complaints</td></tr><tr><td>Value of 1% retention</td><td>₹264–369 Cr a year (from Swiggy Q2 FY27 financials)</td></tr>
+    </tbody></table>
+  </section>
+  <section id="failed"><h2>What failed and what I’d do next</h2><p>Extended the work into a separate note on Zepto, where support failures appear in 4 in 10 negative reviews.</p></section>
+  <section id="stack"><h2>Stack</h2><ul class="tags"><li>Python</li><li>PostgreSQL</li><li>OpenAI Batch API</li><li>Pydantic</li><li>statsmodels</li><li>Jupyter</li><li>GitHub</li></ul></section>
+  <section id="links"><h2>Links</h2><ul class="links"><li><a class="" href="https://github.com/manasvimittal27/instamart-trust-radar" target="_blank" rel="noopener">Code and full write-up</a></li><li><a class="" href="https://github.com/manasvimittal27/instamart-trust-radar/blob/main/reports/Instamart_Retention_Memo.pdf" target="_blank" rel="noopener">Instamart retention memo (PDF)</a></li><li><a class="" href="https://github.com/manasvimittal27/instamart-trust-radar/blob/main/reports/Zepto_Retention_Note.pdf" target="_blank" rel="noopener">Zepto retention note (PDF)</a></li></ul></section>
+  <p class="nextp">Next case study: <a href="red-team-analyst.html">Red-Team Analyst →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Manasvi Mittal · <a class="" href="https://github.com/manasvimittal27" target="_blank" rel="noopener">GitHub</a> · <a class="" href="https://www.linkedin.com/in/manasvi-mittal-2410a820a/" target="_blank" rel="noopener">LinkedIn</a> · <a class="" href="../mailto:manasvimittal27@gmail.com">Email</a></p>
+<p class="small">Every number on this site comes from a linked repo, demo or report. Simulated, fictional and synthetic data are labelled where used.</p>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

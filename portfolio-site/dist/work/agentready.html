@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentReady: AI-agent readiness checker · Manasvi Mittal</title>
+<meta name="claude:search" content="A personal portfolio website for an analyst and AI builder, with featured project case studies, an experience timeline, a filterable grid of analytics projects, skills and contact details. Clean editorial layout in white, black and emerald with large numbers on each card. Also called a resume site or personal website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Team project that won Best Multi-Agent Workflow at Fetch-A-Thon 3.0. I designed the two-agent workflow: one agent grades the site while a Tester agent tries to shop it. On 5 demo stores it cleared only 12 of 25 steps and none reached checkout.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgentReady: AI-agent readiness checker · Manasvi Mittal">
+<meta property="og:description" content="Team project that won Best Multi-Agent Workflow at Fetch-A-Thon 3.0. I designed the two-agent workflow: one agent grades the site while a Tester agent tries to shop it. On 5 demo stores it cleared only 12 of 25 steps and none reached checkout.">
+<meta property="og:image" content="../og.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AgentReady: AI-agent readiness checker · Manasvi Mittal">
+<meta name="twitter:description" content="Team project that won Best Multi-Agent Workflow at Fetch-A-Thon 3.0. I designed the two-agent workflow: one agent grades the site while a Tester agent tries to shop it. On 5 demo stores it cleared only 12 of 25 steps and none reached checkout.">
+<meta name="twitter:image" content="../og.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04140d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../index.html">Manasvi Mittal</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#more">More</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+</div></header>
+<main id="main">
+
+<article class="case">
+<header class="chead"><div class="wrap">
+  <p class="eyebrow"><a href="../index.html#work">← All work</a> · Multi-agent · Fetch-A-Thon 3.0 winner</p>
+  <h1>AgentReady: AI-agent readiness checker</h1>
+  <div class="hl"><span class="num">0 of 5</span><span>demo stores let an AI agent reach checkout</span></div>
+  <div class="row"><a class="btn small" href="https://www.codenixlabs.com/ai-readiness" target="_blank" rel="noopener">Live tool</a><a class="btn small" href="https://drive.google.com/file/d/1zL5EpB6Fkmsgs4uQJxce62DRJo8xgLJ9/view?usp=sharing" target="_blank" rel="noopener">Demo video</a><a class="btn small" href="https://github.com/shubhtanna/agentready" target="_blank" rel="noopener">Code</a></div>
+</div></header>
+<nav class="toc wrap scroll" aria-label="On this page"><a href="#tldr">TL;DR</a><a href="#problem">Problem</a><a href="#role">Role and team</a><a href="#approach">Approach</a><a href="#decisions">Key decisions</a><a href="#results">Results</a><a href="#stack">Stack</a><a href="#links">Links</a></nav>
+<div class="wrap narrow body">
+  <section id="tldr" class="tldr"><h2>TL;DR</h2><p>Team project that won Best Multi-Agent Workflow at Fetch-A-Thon 3.0. I designed the two-agent workflow: one agent grades the site while a Tester agent tries to shop it. On 5 demo stores it cleared only 12 of 25 steps and none reached checkout.</p></section>
+  <section id="problem"><h2>Problem and who it hurts</h2><p>As shoppers start buying through AI assistants and shopping agents, a business can&#39;t easily tell whether those agents can find, read and buy from its site.</p></section>
+  <section id="role"><h2>My role and team</h2><p>Co-built as a team project. I designed the winning two-agent workflow (grader + Tester agent), shaped the lead funnel, and led the pitch and demo.</p></section>
+  <section id="approach"><h2>Approach and architecture</h2>
+    <ol class="flow" aria-label="Pipeline, in order"><li><strong>Ask</strong><span>The workflow runs from an ASI:One chat.</span></li><li><strong>Probe</strong><span>Visit the site as 10 AI crawlers (GPTBot, ClaudeBot and others).</span></li><li><strong>Grade</strong><span>One agent runs 7 weighted checks into a 0–100 score.</span></li><li><strong>Try to shop</strong><span>A Tester agent tries to find, compare, add to cart and check out.</span></li><li><strong>Fix list</strong><span>Paste-ready fixes, naming each blocker.</span></li></ol>
+    
+  </section>
+  <section id="decisions"><h2>Key decisions and why</h2><ul class="bul"><li>Two agents with separate jobs: one grades the site, the other tries to shop it, so the report shows both what&#39;s wrong and where a real agent gets stuck.</li><li>Checks are weighted into a single 0–100 score so a business owner gets one number plus specific fixes.</li><li>Scoring was validated against browser-checked ground truth on a 50-site, 10-sector benchmark, not just the demo stores.</li><li>Lead funnel: a free grade, with the full report in exchange for contact details.</li></ul></section>
+  <section id="results"><h2>Evaluation and results</h2>
+    <table class="kv stack"><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><td>Demo stores tested</td><td>5, across 5 tech stacks</td></tr><tr><td>Shopping steps cleared</td><td>12 of 25</td></tr><tr><td>Reached checkout</td><td>0</td></tr><tr><td>Blockers named</td><td>JS-only pages, session-bound carts, robots.txt</td></tr><tr><td>Scoring validation</td><td>50-site, 10-sector benchmark vs browser-checked ground truth</td></tr><tr><td>Outcome</td><td>Winner, Best Multi-Agent Workflow, Fetch-A-Thon 3.0 (Fetch.ai&#39;s national AI-agent hackathon, 10,000+ participants); live on codenixlabs.com</td></tr>
+    </tbody></table>
+  </section>
+  
+  <section id="stack"><h2>Stack</h2><ul class="tags"><li>Fetch.ai uAgents</li><li>Agentverse</li><li>ASI:One</li><li>Python</li><li>TypeScript</li><li>Node</li><li>React</li><li>MongoDB</li></ul></section>
+  <section id="links"><h2>Links</h2><ul class="links"><li><a class="" href="https://www.codenixlabs.com/ai-readiness" target="_blank" rel="noopener">Live tool</a></li><li><a class="" href="https://drive.google.com/file/d/1zL5EpB6Fkmsgs4uQJxce62DRJo8xgLJ9/view?usp=sharing" target="_blank" rel="noopener">Demo video</a></li><li><a class="" href="https://github.com/shubhtanna/agentready" target="_blank" rel="noopener">Code</a></li></ul></section>
+  <p class="nextp">Next case study: <a href="instamart-trust-radar.html">Instamart Trust Radar →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Manasvi Mittal · <a class="" href="https://github.com/manasvimittal27" target="_blank" rel="noopener">GitHub</a> · <a class="" href="https://www.linkedin.com/in/manasvi-mittal-2410a820a/" target="_blank" rel="noopener">LinkedIn</a> · <a class="" href="../mailto:manasvimittal27@gmail.com">Email</a></p>
+<p class="small">Every number on this site comes from a linked repo, demo or report. Simulated, fictional and synthetic data are labelled where used.</p>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red-Team Analyst · Manasvi Mittal</title>
+<meta name="claude:search" content="A personal portfolio website for an analyst and AI builder, with featured project case studies, an experience timeline, a filterable grid of analytics projects, skills and contact details. Clean editorial layout in white, black and emerald with large numbers on each card. Also called a resume site or personal website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A dashboard said deliveries got 12% faster while every city got slower. I built a naive analyst, a skeptic and a judge that re-check every claim; on 40 test cases with planted traps it caught every trap. Data is fictional (QuickBite).">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Red-Team Analyst · Manasvi Mittal">
+<meta property="og:description" content="A dashboard said deliveries got 12% faster while every city got slower. I built a naive analyst, a skeptic and a judge that re-check every claim; on 40 test cases with planted traps it caught every trap. Data is fictional (QuickBite).">
+<meta property="og:image" content="../og.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Red-Team Analyst · Manasvi Mittal">
+<meta name="twitter:description" content="A dashboard said deliveries got 12% faster while every city got slower. I built a naive analyst, a skeptic and a judge that re-check every claim; on 40 test cases with planted traps it caught every trap. Data is fictional (QuickBite).">
+<meta name="twitter:image" content="../og.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04140d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../index.html">Manasvi Mittal</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#more">More</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+</div></header>
+<main id="main">
+
+<article class="case">
+<header class="chead"><div class="wrap">
+  <p class="eyebrow"><a href="../index.html#work">← All work</a> · Multi-agent analytics QA</p>
+  <h1>Red-Team Analyst</h1>
+  <div class="hl"><span class="num">40 / 40</span><span>test cases: every planted trap caught, the one real improvement survived</span></div>
+  <div class="row"><a class="btn small" href="https://redteam-analyst.streamlit.app/courier-pay" target="_blank" rel="noopener">Live demo (~30 s to wake up)</a><a class="btn small" href="https://github.com/manasvimittal27/redteam-analyst" target="_blank" rel="noopener">Code, tests and how it works</a></div>
+</div></header>
+<nav class="toc wrap scroll" aria-label="On this page"><a href="#tldr">TL;DR</a><a href="#problem">Problem</a><a href="#role">Role and team</a><a href="#approach">Approach</a><a href="#decisions">Key decisions</a><a href="#results">Results</a><a href="#failed">What failed, what’s next</a><a href="#stack">Stack</a><a href="#links">Links</a></nav>
+<div class="wrap narrow body">
+  <section id="tldr" class="tldr"><h2>TL;DR</h2><p>A dashboard said deliveries got 12% faster while every city got slower. I built a naive analyst, a skeptic and a judge that re-check every claim; on 40 test cases with planted traps it caught every trap. Data is fictional (QuickBite).</p></section>
+  <section id="problem"><h2>Problem and who it hurts</h2><p>A food-delivery company changes how it pays couriers and the dashboard says deliveries are 12% faster. Split by city, every city got slower: short-trip cities (~23 min vs ~43 min) doubled their share of orders from 30% to 60%. Traps like this are easy to miss in A/B readouts and product dashboards, and lead to wrong rollouts.</p></section>
+  <section id="role"><h2>My role and team</h2><p>Solo project.</p></section>
+  <section id="approach"><h2>Approach and architecture</h2>
+    <ol class="flow" aria-label="Pipeline, in order"><li><strong>Naive analyst</strong><span>Makes a claim. Every number comes from saved SQL queries.</span></li><li><strong>Skeptic</strong><span>Re-runs the data in Python: split by segment, same weekdays, sample size, drop outliers.</span></li><li><strong>Judge</strong><span>Rules KILLED, UNSUPPORTED or SURVIVES. No LLM can overrule a failed check.</span></li></ol>
+    
+  </section>
+  <section id="decisions"><h2>Key decisions and why</h2><ul class="bul"><li>Every number comes from saved SQL queries, so claims are reproducible.</li><li>A fatal check is a gate, not a score component: my first formula averaged checks, and a claim with a fatal flaw still scored 75/100 and survived.</li><li>No LLM can overrule a failed statistical check.</li></ul></section>
+  <section id="results"><h2>Evaluation and results</h2>
+    <table class="kv stack"><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><td>Scoring v1 (averaged checks)</td><td>Claim with a fatal flaw scored 75/100 and survived</td></tr><tr><td>Scoring v2 (fatal check = gate)</td><td>Fatal flaw → claim killed</td></tr><tr><td>Test cases</td><td>40: every planted trap caught; the one real improvement survived</td></tr><tr><td>Data</td><td>QuickBite, a fictional food-delivery company with traps I planted</td></tr>
+    </tbody></table>
+  </section>
+  <section id="failed"><h2>What failed and what I’d do next</h2><p>Honest caveat: I built the traps and the checks together. Next is testing it on traps it has never seen.</p></section>
+  <section id="stack"><h2>Stack</h2><ul class="tags"><li>Python</li><li>SQL</li><li>Streamlit</li><li>Statistics</li></ul></section>
+  <section id="links"><h2>Links</h2><ul class="links"><li><a class="" href="https://redteam-analyst.streamlit.app/courier-pay" target="_blank" rel="noopener">Live demo (~30 s to wake up)</a></li><li><a class="" href="https://github.com/manasvimittal27/redteam-analyst" target="_blank" rel="noopener">Code, tests and how it works</a></li></ul></section>
+  <p class="nextp">Next case study: <a href="soultied.html">Soultied: AI go-to-market system →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Manasvi Mittal · <a class="" href="https://github.com/manasvimittal27" target="_blank" rel="noopener">GitHub</a> · <a class="" href="https://www.linkedin.com/in/manasvi-mittal-2410a820a/" target="_blank" rel="noopener">LinkedIn</a> · <a class="" href="../mailto:manasvimittal27@gmail.com">Email</a></p>
+<p class="small">Every number on this site comes from a linked repo, demo or report. Simulated, fictional and synthetic data are labelled where used.</p>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>
